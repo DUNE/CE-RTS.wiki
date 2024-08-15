@@ -24,6 +24,6 @@ The global point positions are as followed
 
 Global point positions for the sockets can be calculated by adding 10 (40) for the Left (Right) DAT board, then 0, 10 or 20 for LArASIC, ColdADC and ColDATA chips respectively.
 
-# Handedness
+### Handedness
 To reach different points on each DAT board, the handedness must be set correctly. The DAT boards are defined relative to the robot (Left is the left side of the robot from the robot's perspective) and so are reversed from the direction as viewed from the chip tray side. To place chips in the left board the robot should make Right Handed movements, to place chips in the right board it should make Left Handed movements.
 
