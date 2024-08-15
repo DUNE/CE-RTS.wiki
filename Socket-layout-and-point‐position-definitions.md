@@ -3,6 +3,7 @@ Each board has 18 positions for chips
 * 8 LArASIC
 * 8 ColdADC
 * 2 ColDATA
+
 The numbering of the sockets in the robot software is consistent with the electronics testing software. Looking at a board with the two larger ColDATA boards at the top, the LArASICs and ColdADC are numbered 1-8 from left to right and the ColDATA 1-2 in the same direction.
 In the robot software, the socket positions are defined uniquely on each board, such that the LArASICs occupy sockets 01-08; the ColdADCs occupy sockets 11-18; and the ColDATAs occupy sockets 21 and 22.
 Some other global points are also defined, such as the "parked" position, the camera focal point, and the four corners of the two chip tray positions used to define pallets of 90 (15x6) chips each.
