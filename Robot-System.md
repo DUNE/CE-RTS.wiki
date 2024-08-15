@@ -1,4 +1,3 @@
-### Robot System
 The RTS uses a 4-axis commercial robotic arm commonly used for automation in industry. This is programmed using the SPEL+ language which includes the basic instruction set for the robot. Computer vision tools are provided by EPSON and are integrated with the robot controller to allow the robot to inspect its environment and find objects.
 The robot is equipped with custom end-of-arm tooling (EOAT) to pick and place chips, as well as manipulate sockets.
 Services for the EOAT and part of the vision system are coiled around the 
