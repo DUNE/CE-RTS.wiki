@@ -6,6 +6,6 @@ There are a couple of minor differences between setting up your [ssh key for win
 You will need to make sure the `OpenSS Authentication Agent` is running. By default this is disabled, and you may need to ask your administrator to set the startup type to "Manual" or "Automatic" - Manual should be fine as you can initiate it in the command line when it is called. So if you don't have admin rights, get them to change the startup type and then use either 
 ```Start-Service ssh-agent```
 or 
-```$command="ssh-agent -s"
-Invoke-Expression $command```
+```$command="ssh-agent -s"```
+```Invoke-Expression $command```
 which is the powershell version of the `eval` command
