@@ -4,8 +4,12 @@ First install git, there are a couple of ways to do this but the most straightfo
 
 There are a couple of minor differences between setting up your [ssh key for windows](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent?platform=windows) related to how ssh-agent works.
 You will need to make sure the `OpenSS Authentication Agent` is running. By default this is disabled, and you may need to ask your administrator to set the startup type to "Manual" or "Automatic" - Manual should be fine as you can initiate it in the command line when it is called. So if you don't have admin rights, get them to change the startup type and then use either 
-```Start-Service ssh-agent```
+```
+Start-Service ssh-agent
+```
 or 
-```$command="ssh-agent -s"```
-```Invoke-Expression $command```
+```
+$command="ssh-agent -s"
+Invoke-Expression $command
+```
 which is the powershell version of the `eval` command
