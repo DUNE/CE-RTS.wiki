@@ -1,1 +1,21 @@
-Here is documentation for the code used to pilot the robot, this includes the vision system and 
+Here is documentation for the code used to pilot the robot, this includes the manipulator, the end-of-arm-tooling, and the vision system. 
+
+# Robot Manager
+The robot manager is a useful tool to get started working with the robot. You can find the robot manager in the top bar of the RC+ 7.0 software. Within the robot manager, you can turn the motors on and off, make manual movements to the robots positions, and teach robot points. Points are saved in the robot, such that it can return to the exact position from anywhere else. To use the RTS robot program, you will need to teach the robot a number of points. 
+
+You can start by making a 'Park' position to test the robots movement. Turn the motors on, then move the robot into where you want the park position. Go to ???, and teach the position. Now move the robot elsewhere. Open the command window, and now type 'Jump Park'. The robot will lift the end of arm tooling up and then move to the park position. You can also use 'Move Park' which will not lift up the end of arm tooling, but Jump is safer so that it is away from any equipment while moving. 
+
+# RTS points
+You should define points based on where the camera is centered on point. There is an offset set within the RTS software to account for the offset of the camera and the end-of-arm tooling stinger. You may have to adjust this yourself. 
+* Chip trays: The RC+ 7.0 software has a useful tool called Palette, that allows you to define a chip tray such that the robot knows each position on a chip. You will need to teach each corner of the chip tray, these are named in ??? as ???. 
+* Sockets: Define the socket positions. (what is the z offset supposed to be??)
+* Camera up: This is where the upward facing camera can take a picture of a chip held by the end-of-arm tooling. 
+
+# I/0 Pins
+There are many input and output pins used for the RTS. You can view their status by clicking on the I/0 tab of the RC+ software. Below is a list of the pins and their definitions. 
+* ???
+
+# Helpful functions to get started
+You may need to test certain functions to make sure the points are defined correctly before running a full test of the software. Here are a few key functions that you can use to test the functions of the RTS software.
+* Jump/Move: Jump moves the robot safely by first pulling up the end of arm tooling. Move will not move the end of arm tooling up before moving.
+* 
