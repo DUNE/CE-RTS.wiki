@@ -28,3 +28,4 @@ The electrical box installed at Fermilab on the RTS frame and powered by 110 VAC
 
 A closeup view of the hand with tooling at BNL. The suction tube is used to pick up chips. The suction vacuum is created by a small vacuum pump located in the electrical box on the frame (see Fig. 7). The compressed air operated actuator is used to push open the chip sockets mounted on the DAT board. The down-facing camera is used to take pictures of serial numbers engraved on the chips.
 
+For details of installation of equipment, please email Dean. 
