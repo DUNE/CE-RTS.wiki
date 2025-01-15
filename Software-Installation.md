@@ -15,3 +15,5 @@ Files to import:
 
 Build the project. If you have errors related to the points files, they may be corrupt. Make a new points file within the RC+ 7.0 software and name the points by hand based on the git repo points file. 
 
+Once the project is built correctly, you will need to teach the points to the robot. Please see the 'Robot Program' page for teaching points. 
+
