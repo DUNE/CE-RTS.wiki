@@ -18,4 +18,10 @@ There are many input and output pins used for the RTS. You can view their status
 # Helpful functions to get started
 You may need to test certain functions to make sure the points are defined correctly before running a full test of the software. Here are a few key functions that you can use to test the functions of the RTS software.
 * Jump/Move: Jump moves the robot safely by first pulling up the end of arm tooling. Move will not move the end of arm tooling up before moving.
-* 
+* JumpToTray: after defining a tray, you can use JumpToTray to jump to a specific chip position
+* PumpOn/Off: To start working with the endo-of-arm tooling, you need to do PumpOn first to get the pressure right, before using the vacuum or compressed air. you can use 
+* VacuumValveOn/Off: Will turn the vacuum on/off to pickup/drop chips
+* PlungerOn/Off: Will turn on/off the plunger that opens the sockets in order to pickup/place chips. Two rods will come out that can open/close the socket. 
+* PlaceChipInSocket/PickupChipFromSocket: Start with chip in tray and pickup from socket. This requires the camera calibration to be working properly before you can place chips using this function. 
+* Pickup: Moves down until there is contact, turns plunger on, turns vacuum on, moves up to take out chip, turns plunger off
+* PickupFrom Tray/PlaceinTray
