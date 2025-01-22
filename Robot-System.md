@@ -16,18 +16,18 @@ Robot has several I/O pins for control and sensing of the End-of-Arm Tooling
 The I/O pins are labelled as following\
 Outputs:\
 ```
-9 - Vacuum pump relay\
-10 - Vacuum solenoid valve\
-11 - Socket actuator solenoid valve\
-12 - Backlight for up-facing camera\
-13 - Down-facing illuminator (not currently used)\
+9 - Vacuum pump relay
+10 - Vacuum solenoid valve
+11 - Socket actuator solenoid valve
+12 - Backlight for up-facing camera
+13 - Down-facing illuminator (not currently used)
 ```
 Inputs:\
 ```
-8 & 9 - Complimentary outputs of the contact sensor.\
-10 - Vacuum switch: 0 = Vacuum is OK, 1 = Vacuum is weak\
-11 - Pressure switch: 0 = Pressure is not OK, 1 = Pressure is OK\
-I/O are accessed in the code as follows\
+8 & 9 - Complimentary outputs of the contact sensor
+10 - Vacuum switch: 0 = Vacuum is OK, 1 = Vacuum is weak
+11 - Pressure switch: 0 = Pressure is not OK, 1 = Pressure is OK
+I/O are accessed in the code as follows
 ```
 These pins can be accessed as in the following examples
 ```
