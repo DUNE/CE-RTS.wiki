@@ -26,13 +26,15 @@ Inputs:\
 11 - Pressure switch: 0 = Pressure is not OK, 1 = Pressure is OK\
 I/O are accessed in the code as follows\
 ```
-On 12 'Turn on the backlight
-Off 12 ' Turn off the backlight
+' Turn on and off the backlight
+On 12
+Off 12
 
-If Sw(10) = 0 Then ' Condition to check a vacuum has been made after contact and a chip can be picked up
+' Check a vacuum has been made after contact and a chip can be picked up and set a boolean
+If Sw(10) = 0 Then 
     isVacuumOk = True
 
-' alternatively robot motions can be controlled until a switch is turned on/off
+' Alternatively robot motions can be controlled until a switch is turned on/off
 Go Here -Z(23) Till Sw(8) = On Or Sw(9) = Off 'Move the hand down 23 mm until contact sensor is triggered (with redundancy)
 ```
  
