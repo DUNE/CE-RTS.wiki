@@ -1,19 +1,22 @@
 The RTS software currently includes software for manipulating the robot (with Epson's RC+ 7.0 software) and software for testing chips with the DAT and WIB (written in python). Your PC must have the RC+ 7.0 software and python installed. The current git repo includes the software to be used in the RC+ 7.0 application.
 
 # Robot software
-Download the repo. The project folders accessible by the EPSON software are protected such that you cannot set up a git repository in the folder, so you will need to make a new project and import the necessary files. Select new project, and make a new folder. Select 'empty project'. Select USB (if connected to RCU vis USB) or virtual robot (can be used if you are not yet connected, or for testing). Import the files named below into the new project from the git repo. Note that you need to change the file type to search for the .inc and .vis files for example.
-
-Files to import:
-* Main.prg
-* RTS_tools.prg
-* Calib_tools.prg (not sure)
-* RTS_tools.inc
-* RTSatBNL_v1.vis
-* * Select all sequences to import and it will automatically create points (.pts) files used for calibration.
-* robot1.pts
-* * If it asks to choose a robot, select robot1.
-
-Build the project. If you have errors related to the points files, they may be corrupt. Make a new points file within the RC+ 7.0 software and name the points by hand based on the git repo points file. 
+* Clone the git repo to the local computer
+* Checkout the appropriate branch
+    * For example, the branch XN_BNL: git checkout remotes/origin/XN_BNL
+* Go to the Epson project folder in finder (C:\EPSONRC70\projects). Make a new folder, with the same name as the .sprj file. Using the same name is REQUIRED. 
+    * For this example, for branch XN_BNL, the file is RTSatBNL.sprj, so our folder is called RTSatBNL
+* Copy ALL files from the git repo folder with the robot code (whichever folder has the .sprj file to the folder you just created in the Epson directory
+    * For this example, the folder with .sprj is within the RTSatBNL folder
+* Open the RC software, click 'Open Existing Project', and select the project with the same name as the folder you created.
+    * For this example, that is XN_BNL.
+* Resolve Camera Configuration: for now, pick 'Copy project camera configuration to system camera configuration'.
+* Connect to your RCU (USB or ethernet).
+* Setup your cameras:
+    * Go to Setup->System Configuration
+    * Select the Vision tab on the left and then General
+    * Click on 'Add' on the right, and select 'Search for a camera'
+    * The 2 cameras for your setup should show up, and you should be able to add them. Then you can open the vision sequence to test, using the camera icon on the top bar of the RC software.
 
 Once the project is built correctly, you will need to teach the points to the robot. Please see the 'Robot Program' page for teaching points. 
 
