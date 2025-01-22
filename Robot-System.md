@@ -10,3 +10,29 @@ The RTS is equipped with two cameras, an up-facing camera mounted to the frame, 
 
 ## End-of-Arm Tooling
 Custom tooling is used to pick and place chips using a vacuum powered straw, and two pneumatic prongs can actuate the clamping mechanism on each of the sockets the chips are loaded into. A down facing camera is mounted to this tooling.
+
+## Robot I/O pins
+Robot has several I/O pins for control and sensing of the End-of-Arm Tooling
+The I/O pins are labelled as following
+Outputs:
+9 - Vacuum pump relay
+10 - Vacuum solenoid valve
+11 - Socket actuator solenoid valve
+12 - Backlight for up-facing camera 
+13 - Down-facing illuminator (not currently used)
+Inputs:
+8 & 9 - Complimentary outputs of the contact sensor.
+10 - Vacuum switch: 0 = Vacuum is OK, 1 = Vacuum is weak
+11 - Pressure switch: 0 = Pressure is not OK, 1 = Pressure is OK
+I/O are accessed in the code as follows
+```
+On 12 'Turn on the backlight
+Off 12 ' Turn off the backlight
+
+If Sw(10) = 0 Then ' Condition to check a vacuum has been made after contact and a chip can be picked up
+    isVacuumOk = True
+
+' alternatively robot motions can be controlled until a switch is turned on/off
+Go Here -Z(23) Till Sw(8) = On Or Sw(9) = Off 'Move the hand down 23 mm until contact sensor is triggered (with redundancy)
+```
+ 
