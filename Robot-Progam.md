@@ -6,7 +6,7 @@ The robot manager is a useful tool to get started working with the robot. You ca
 You can start by making a 'Park' position to test the robots movement. Turn the motors on, then move the robot into where you want the park position. Go to ???, and teach the position. Now move the robot elsewhere. Open the command window, and now type 'Jump Park'. The robot will lift the end of arm tooling up and then move to the park position. You can also use 'Move Park' which will not lift up the end of arm tooling, but Jump is safer so that it is away from any equipment while moving. 
 
 # RTS points
-You should define points based on where the camera is centered on point. There is an offset set within the RTS software to account for the offset of the camera and the end-of-arm tooling stinger. You may have to adjust this yourself. 
+You should define points based on where the camera is centered on point. There is an offset set within the RTS software to account for the offset of the camera and the end-of-arm tooling stinger. You may have to adjust this yourself. NOTE: The EOAT should be oriented such that the stinger is closer to the robot and camera farther away. Otherwise you may run into issues defining the farthest tray positions as it reaches the edge of the robots movement. 
 * Chip trays: The RC+ 7.0 software has a useful tool called Palette, that allows you to define a chip tray such that the robot knows each position on a chip. You will need to teach each corner of the chip tray, these are named in ??? as ???. 
 * Sockets: Define the socket positions. (what is the z offset supposed to be??)
 * Camera up: This is where the upward facing camera can take a picture of a chip held by the end-of-arm tooling. 
