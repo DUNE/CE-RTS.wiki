@@ -13,7 +13,7 @@ You should define points based on where the camera is centered on point. There i
 
 # I/0 Pins
 There are many input and output pins used for the RTS. You can view their status by clicking on the I/0 tab of the RC+ software. Below is a list of the pins and their definitions.\
-Outputs:\
+Outputs:
 ```
 9 - Vacuum pump relay
 10 - Vacuum solenoid valve
@@ -21,7 +21,7 @@ Outputs:\
 12 - Backlight for up-facing camera
 13 - Down-facing illuminator (not currently used)
 ```
-Inputs:\
+Inputs:
 ```
 8 & 9 - Complimentary outputs of the contact sensor
 10 - Vacuum switch: 0 = Vacuum is OK, 1 = Vacuum is weak
