@@ -12,8 +12,36 @@ You should define points based on where the camera is centered on point. There i
 * Camera up: This is where the upward facing camera can take a picture of a chip held by the end-of-arm tooling. 
 
 # I/0 Pins
-There are many input and output pins used for the RTS. You can view their status by clicking on the I/0 tab of the RC+ software. Below is a list of the pins and their definitions. 
-* ???
+There are many input and output pins used for the RTS. You can view their status by clicking on the I/0 tab of the RC+ software. Below is a list of the pins and their definitions.\
+Outputs:\
+```
+9 - Vacuum pump relay
+10 - Vacuum solenoid valve
+11 - Socket actuator solenoid valve
+12 - Backlight for up-facing camera
+13 - Down-facing illuminator (not currently used)
+```
+Inputs:\
+```
+8 & 9 - Complimentary outputs of the contact sensor
+10 - Vacuum switch: 0 = Vacuum is OK, 1 = Vacuum is weak
+11 - Pressure switch: 0 = Pressure is not OK, 1 = Pressure is OK
+I/O are accessed in the code as follows
+```
+These pins can be accessed as in the following examples
+```
+' Turn on and off the backlight
+On 12
+Off 12
+
+' Check a vacuum has been made after contact and a chip can be picked up and set a boolean
+If Sw(10) = 0 Then 
+    isVacuumOk = True
+
+' Alternatively robot motions can be controlled until a switch is turned on/off
+Go Here -Z(23) Till Sw(8) = On Or Sw(9) = Off 'Move the hand down 23 mm until contact sensor is triggered (with redundancy)
+```
+ 
 
 # Helpful functions to get started
 You may need to test certain functions to make sure the points are defined correctly before running a full test of the software. Here are a few key functions that you can use to test the functions of the RTS software.
