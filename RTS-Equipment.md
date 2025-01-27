@@ -8,6 +8,7 @@ The RTS includes a central custom build aluminum frame supporting:
 * Light curtain: Currently only used at Fermilab, the light curtain is mounted onto the frame, and allows for an extra safety feature. 
 * WIB: The WIB will eventually be mounted on the RTS, Fermilab temporarily has it sitting on a table near the RTS. 
 
+# Overview
 ![RTS_equipment](https://github.com/user-attachments/assets/38dc2ca1-1c98-4b98-9c6f-2affca5773d3)
 
 An overview of the RTS at Fermilab. The PC and E-STOP are connected to the RCU for manipulating the robot. 
