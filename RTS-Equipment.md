@@ -1,14 +1,18 @@
 # Overview
 
-The RTS includes a central custom build aluminum frame supporting:
-* Manipulator: Epson table-top straight-arm 4-axis SCARA (Selective Compliance Articulated Robot Arm) manipulator, GX8-A652SSTD
-* RCU: Robot control unit, RC700D
-* CV2: vision system
-* Electrical box: contains electrical equipment for vacuum system, powered by 110 VAC, and (if used) the light curtain system
-* Sinks: The DAT boards are mounted in each sink, for sites to do future cold testing of electronics.
-* Cryogenics: For cold testing, sites will have a dewar below the RTS, and covers for the sinks. Not needed for warm testing. 
-* Light curtain: Currently only used at Fermilab, the light curtain is mounted onto the frame, and allows for an extra safety feature. 
-* WIB: The WIB will eventually be mounted on the RTS, Fermilab temporarily has it sitting on a table near the RTS. 
+The RTS uses a 4-axis commercial robotic arm commonly used for automation in industry supported by a custom-built aluminum frame. This is programmed using the SPEL+ language which includes the basic instruction set for the robot. Computer vision tools are provided by EPSON and are integrated with the robot controller to allow the robot to inspect its environment and find objects. The robot is equipped with custom end-of-arm tooling (EOAT) to pick and place chips, as well as manipulate sockets. Services for the EOAT and part of the vision system are coiled around the
+
+The RTS equipment includes:
+* **Robot system**
+    * Manipulator: Epson table-top straight-arm 4-axis SCARA (Selective Compliance Articulated Robot Arm) manipulator, GX8-A652SSTD
+    * Robot Control Unit (RCU): RC700D, controls the robot and interfaces with the PC and vision system.
+    * Vision system: CV2 controls the two cameras, an up-facing camera mounted to the frame, and a down-facing camera mounted to the robot end-of-arm tooling
+    * End-of-Arm Tooling (EOAT): Custom tooling is used to pick and place chips using a vacuum-powered straw, and two pneumatic prongs can actuate the clamping mechanism on each of the sockets the chips are loaded into. A down-facing camera is mounted to this tooling. Also known as the hand of the robot.
+* **Electrical box:** contains electrical equipment for the vacuum system, powered by 110 VAC, and (if used) the light curtain system
+* **Sinks:** The DAT boards are mounted in each sink, for sites to do future cold testing of electronics.
+* **Cryogenics:** For cold testing, sites will have a dewar below the RTS, and covers for the sinks. _Not needed for warm testing._ 
+* **Light curtain:** Currently only used at Fermilab, the light curtain is mounted onto the frame, and allows for an extra safety feature. 
+* **Wam Interface Board (WIB):** The WIB will eventually be mounted on the RTS, Fermilab temporarily has it sitting on a table near the RTS. 
 
 ![RTS_equipment](https://github.com/user-attachments/assets/38dc2ca1-1c98-4b98-9c6f-2affca5773d3)
 
