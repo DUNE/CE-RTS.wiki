@@ -1,6 +1,6 @@
 The RTS software currently includes software for manipulating the robot (with Epson's RC+ 7.0 software) and software for testing chips with the DAT and WIB (written in python). Your PC must have the RC+ 7.0 software and python installed. The current git repo includes the software to be used in the RC+ 7.0 application.
 
-# Installing git on windows
+# Setting up git on windows
 As the robot controller uses windows, which high energy physicists may be a little rusty on, here is a quick guide to setting up git so the robot code can be directly pushed to the repo.
 
 First install git, there are a couple of ways to do this but the most straightforward is to [download the standalone installer from the git website](https://git-scm.com/download/win) and then click through for the default settings (or make changes if you see appropriate for your site).
