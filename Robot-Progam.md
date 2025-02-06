@@ -9,7 +9,7 @@ You can start by making a 'Park' position to test the robots movement. Turn the 
 You should define points based on where the camera is centered on point. There is an offset set within the RTS software to account for the offset of the camera and the end-of-arm tooling stinger. You may have to adjust this yourself. NOTE: The EOAT should be oriented such that the stinger is closer to the robot and camera farther away. Otherwise you may run into issues defining the farthest tray positions as it reaches the edge of the robots movement. 
 * Chip trays: The RC+ 7.0 software has a useful tool called Palette, that allows you to define a chip tray such that the robot knows each position on a chip. You will need to teach each corner of the chip tray, these are named in ??? as ???. 
 * Sockets: Define the socket positions. (what is the z offset supposed to be??)
-* Camera up: This is where the upward facing camera can take a picture of a chip held by the end-of-arm tooling. 
+* Camera up: This is where the upward-facing camera can take a picture of a chip held by the end-of-arm tooling. 
 
 # I/0 Pins
 There are many input and output pins used for the RTS. You can view their status by clicking on the I/0 tab of the RC+ software. Below is a list of the pins and their definitions.\
@@ -44,7 +44,7 @@ Go Here -Z(23) Till Sw(8) = On Or Sw(9) = Off 'Move the hand down 23 mm until co
  
 
 # Helpful functions to get started
-You may need to test certain functions to make sure the points are defined correctly before running a full test of the software. Here are a few key functions that you can use to test the functions of the RTS software.
+You may need to test certain functions to ensure the points are defined correctly before running a full test of the software. Here are a few key functions that you can use to test the functions of the RTS software.
 * Jump/Move: Jump moves the robot safely by first pulling up the end of arm tooling. Move will not move the end of arm tooling up before moving.
 * JumpToTray: after defining a tray, you can use JumpToTray to jump to a specific chip position
 * PumpOn/Off: To start working with the endo-of-arm tooling, you need to do PumpOn first to get the pressure right, before using the vacuum or compressed air. you can use 
@@ -53,3 +53,13 @@ You may need to test certain functions to make sure the points are defined corre
 * PlaceChipInSocket/PickupChipFromSocket: Start with chip in tray and pickup from socket. This requires the camera calibration to be working properly before you can place chips using this function. 
 * Pickup: Moves down until there is contact, turns plunger on, turns vacuum on, moves up to take out chip, turns plunger off
 * PickupFrom Tray/PlaceinTray
+
+# Vision sequences and calibration
+The RTS includes two cameras, the upward-facing camera located between the robot arm base and the chip trays, and the downward-facing camera connected to the EOAT. The upward-facing camera is used to adjust the position of chips for smooth placement in the trays and sockets, and to check the pins on the chips. The downward-facing camera is used to take pictures of chips which are then used to analyze the chip serial number. Vision sequences are defined for certain tasks for each robot, and identify different shapes and objects in the camera's field of view. For example, `Stinger_Find` is used with the upward-facing camera to find the position of the stinger on the EOAT. Calibrations are used to convert the camera pixels to millimeters in the robot units. 
+
+In order to use the cameras, you will first need to calibrate each camera.
+* Find the focal point of the camera: Move a chip with the EOAT above the upward-facing camera. Adjust the height and/or the camera focus until the chip and pins are in focus. Teach this height and position as `P_Camera`. Place the chip back down.
+* Copy sequence and calibration: Copy the `Stinger_Find` sequence and `UF_Calib_Stinger` calibration, renaming them to something specific to your site. In your copy of `UF_Calib_Stinger`, in the sequence tab select the name of your copy of `Stinger_Find`.
+* Calibrate the camera: Move the EOAT to the `P_Camera` position. In your copy of `Stinger_Find`, select 'reteach points' so that the model corresponds to the position of your camera and EOAT stinger. Do the same with your copy of `UF_Calib_Stinger`. Then run your copy of `UF_Calib_Stinger` calibration. This will move the EOAT small amounts, running your copy of `Stinger_Find` over and over again, to correlate the robot millimeter units to the camera pixels. 
+
+If this is successful, you will be able to run vision sequences and receive results in millimeters rather than pixels. 
