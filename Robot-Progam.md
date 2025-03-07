@@ -1,9 +1,23 @@
 Here is documentation for the code used to pilot the robot, this includes the manipulator, the end-of-arm-tooling, and the vision system. 
 
 # Robot Manager
-The robot manager is a useful tool to get started working with the robot. You can find the robot manager in the top bar of the RC+ 7.0 software. Within the robot manager, you can turn the motors on and off, make manual movements to the robots positions, and teach robot points. Points are saved in the robot, such that it can return to the exact position from anywhere else. To use the RTS robot program, you will need to teach the robot a number of points. 
+The robot manager is a useful tool to get started working with the robot. You can find the robot manager in the top bar of the RC+ 7.0 software. Within the robot manager, you can turn the motors on and off, make manual movements to the robots positions, and teach robot points. Points are saved in the robot, such that it can return to the exact position from anywhere else. To use the RTS robot program, you will need to teach the robot a number of points. First, make a new points file in RC+ for your site called `points_{SITENAME}.pts`.
 
-You can start by making a 'Park' position to test the robots movement. Turn the motors on, then move the robot into where you want the park position. Go to ???, and teach the position. Now move the robot elsewhere. Open the command window, and now type 'Jump Park'. The robot will lift the end of arm tooling up and then move to the park position. You can also use 'Move Park' which will not lift up the end of arm tooling, but Jump is safer so that it is away from any equipment while moving. 
+You can start by making a 'Park' or `P_Home` position to test the robots movement. You can open the robot manager by clicking the first small robot arm icon in the tool bar at the top of the screen, it should be next to the grayed out stop button. In the first tab for `Control Panel`, turn the motors on and make sure the robot is in low power mode. Then, go to the second tab named `Jog & Teach`. In the Jog & Teach panel there are buttons to drive the robot around either through world coordinates (X, Y, Z, U) or joint coordinates (J1, J2, J3, J4), or other user defined coordinates. The current position is also indicated in the top right in world, local or pulse coordinates, where the pulses are the pulses sent to the motors to move the different joints. Also note the arm handedness is displayed. The `Jog Distance` gives you control over whether the robot will move continuously or in small increments which is useful for precisely steering the arm around.
+
+Set the robot speed to `Low` and move the arm to some point clear of any collisions, like above the camera or trays but where you can easily access the camera. At the bottom of the page use the Teach section to teach `P1` in `points_{SITENAME}.pts` and name it `P_Home`. Now move the robot elsewhere. Open the command window (The `>` in a box next to the robot manager on the tool bar), type `LoadPoints points_{SITENAME}.pts` and then type 'Jump P_Home'. The robot will lift the end of arm tooling up and then move to the park position. You can also use 'Move P_Home' which will not lift up the end of arm tooling, but Jump is safer so that it is away from any equipment while moving. The Z height of the jump can also be defined or limited.
+
+The different motion commands are
+* Jump - First ascends in Z before moving in (X, Y, U) and descending in Z to the defined point.
+* Go - Move each of the joints simultaneously till to the defined points coordinates. Path is generally unpredictable.
+* Move - Move in a straight line to the defined point with a constant tool velocity. More predictable than Go and so preferred, though cannot perform some motions.
+* Arc/Arc3 - Moves in a circular motion to the defined point, interpolating with some midpoint.
+
+For now we will be moving the robot at low speeds and accelerations, these can be set in the command window with
+```
+Accel 1, 1
+Speed 1
+```
 
 # RTS points
 You should define points based on where the camera is centered on point. There is an offset set within the RTS software to account for the offset of the camera and the end-of-arm tooling stinger. You may have to adjust this yourself. NOTE: The EOAT should be oriented such that the stinger is closer to the robot and camera farther away. Otherwise you may run into issues defining the farthest tray positions as it reaches the edge of the robots movement. 
