@@ -19,11 +19,7 @@ Accel 1, 1
 Speed 1
 ```
 
-# RTS points
-You should define points based on where the camera is centered on point. There is an offset set within the RTS software to account for the offset of the camera and the end-of-arm tooling stinger. You may have to adjust this yourself. NOTE: The EOAT should be oriented such that the stinger is closer to the robot and camera farther away. Otherwise you may run into issues defining the farthest tray positions as it reaches the edge of the robots movement. 
-* Chip trays: The RC+ 7.0 software has a useful tool called Palette, that allows you to define a chip tray such that the robot knows each position on a chip. You will need to teach each corner of the chip tray, these are named in ??? as ???. 
-* Sockets: Define the socket positions. (what is the z offset supposed to be??)
-* Camera up: This is where the upward-facing camera can take a picture of a chip held by the end-of-arm tooling. 
+
 
 # I/0 Pins
 There are many input and output pins used for the RTS. You can view their status by clicking on the I/0 tab of the RC+ software. Below is a list of the pins and their definitions.\
@@ -79,6 +75,14 @@ In order to use the cameras, you will first need to calibrate each camera.
 If this is successful, you will be able to run vision sequences and receive results in millimeters rather than pixels. 
 
 # Getting started teaching points - Work in Progress!
+# RTS points
+Points are defined as 10mm above the point of contact with a chip in the tray or socket. This section will go through several helper functions which will let you calculate, set and save relevant camera-point offsets in a csv file. There are several points for us to define aside from the P_Home point we taught earlier.
+* Chip trays: The RC+ 7.0 software has a useful tool called Palette, that allows you to define a chip tray such that the robot knows each position on a chip. You will need to teach each corner of the chip tray, these are named in ??? as ???. 
+* Sockets: Define the socket positions. (what is the z offset supposed to be??)
+* Camera up: This is where the upward-facing camera can take a picture of a chip held by the end-of-arm tooling.
+Note the points also define a handedness and EOAT orientation or U coordinate.
+
+
 Before beginning this process, make a copy of the site_example.csv file in the repository and change the path defined as `SITE_FILE` in `SiteSelection.inc`. This should be the only hardcoded value but is unfortunately unavoidable if you want to properly set all of the correct site specific values from a file when running programs in RC+ not through the command line.
 
 In the `site.csv` file put change the paths listed is REPO_DIR, PROJ_DIR and RTS_DATA to the directory where your repository where the site.csv lives, the path of the robot software project which should be something like `C:\EpsonRC70\Projects\...\RTS_Robot` (you could have directly cloned the repo here or copied the robot specific directory over), and the location you would like the files relating to the vision routines and chip operations to be stored.
