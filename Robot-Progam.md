@@ -97,3 +97,33 @@ Once these two points are taught, the `SetSiteValues` function will use the midp
 
 Once this is done, this will make it easier for us to align and teach the other necessary points for the operation of the RTS, and make use of some helper functions which will keep track of the offsets of the camera image with respect to the stinger for different rotations of the EOAT.
 `MoveFromPointToImage(Angle, RotateFirst)` and `MoveFromImageToPoint(Angle, RotateFirst)` will allow you to do these movements easily, as well as incorporating any rotation of the hand when moving to the camera focused position.
+
+## Tray points
+
+To define the trays, we need to make points for the chips at the four corners of each tray. The `Pallet` command will then define all of the other points on a grid after we specify how many rows and columns there are.
+The four corners are defined like so:
+- P1: Bottom Left
+- P2: Bottom Right
+- P3: Top Left
+- P4: Top Right
+From the view of the robot, so the "top" points are closest to the user stood in front of the RTS.
+For each tray we need to make sure we don't over extend the robot, so for the left tray we will always have the camera side of the EOAT towards the side of the RTS i.e. left for the left tray and right for the right tray. Be mindful of the `U` and `Ag(4)` values, i.e. the `U` coordinate of the position in terms of world coordinates, and the angle of the 4th joint (the rotation). To prevent straining the cabling for the EOAT, it is preferred that points are close to the default position of the EOAT in which the two cleats are aligned and there is a single vertical loop in the cabling. NB - If you are still using the old cabling with the spiral wrap there should be one turn of the cable around the shaft of the arm so that the cable is not over strained or too loose.
+As the camera is the opposite side of the cleat, both camera angles which position the camera to the outside of the RTS and above the chips will be around 180 degrees from the default so choose whichever is slightly closer to the preferred Ag(4) value.
+
+Create a copy of `TrayPointAlign` sequence in the vision guide and call it something like `{SITE}TrayAlign`, click on the Geom01 box so that the actual square geometry appears in the window, don't worry if it doesn't align perfectly just yet, first we want to make sure that the camera is in focus above the chip.  Use the `MoveFromImageToPoint(0,0)` command to move the stinger above the chip, then use the command
+```
+Go Here -Z(50) Till Sw(8) = On Or Sw(9) = Off
+```
+to move down until contact is made with the chip, if contact isn't made you can do this again for different Z values until it is. Make sure Sw(8) is On and Sw(9) is Off in the I/O manager. Once contact is made, move up in Z by 10mm and teach this point. Then use the MoveFromPointToImage(0,0) command to go back to where the image is focused. If you have set up the offsets correctly, the image should be clear. If you want to make any adjustments to the focus, remember to go back and do the offset setting step with the screw images. Asjust the box in the vision sequence to line up with the slot of the tray - not the chip!. Be aware that the JEDEC trays may have slightly different profiles and so you may want to draw different boxes for each JEDEC tray type you come across.
+
+The point numbers and names of the tray corner points should be.
+```
+P2 : Tray_Left_P1
+P3 : Tray_Left_P2
+P4 : Tray_Left_P3
+P5 : Tray_Left_P4
+P6 : Tray_Right_P1
+P7 : Tray_Right_P2
+P8 : Tray_Right_P3
+P9 : Tray_Right_P4
+```
