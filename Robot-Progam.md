@@ -106,7 +106,7 @@ The four corners are defined like so:
 - P2: Bottom Right
 - P3: Top Left
 - P4: Top Right
-From the view of the robot, so the "top" points are closest to the user stood in front of the RTS.
+From the view of the robot, so the "top" points are closest to the user stood in front of the RTS. For each tray we will use different handedness for the arm, using Right handedness to reach the left trays and left handedness to reach the right tray.
 For each tray we need to make sure we don't over extend the robot, so for the left tray we will always have the camera side of the EOAT towards the side of the RTS i.e. left for the left tray and right for the right tray. Be mindful of the `U` and `Ag(4)` values, i.e. the `U` coordinate of the position in terms of world coordinates, and the angle of the 4th joint (the rotation). To prevent straining the cabling for the EOAT, it is preferred that points are close to the default position of the EOAT in which the two cleats are aligned and there is a single vertical loop in the cabling. NB - If you are still using the old cabling with the spiral wrap there should be one turn of the cable around the shaft of the arm so that the cable is not over strained or too loose.
 As the camera is the opposite side of the cleat, both camera angles which position the camera to the outside of the RTS and above the chips will be around 180 degrees from the default so choose whichever is slightly closer to the preferred Ag(4) value.
 
@@ -127,3 +127,25 @@ P7 : Tray_Right_P2
 P8 : Tray_Right_P3
 P9 : Tray_Right_P4
 ```
+With the first point taught, you can more easily steer the robot to each corner point, and use the MoveFromImageToPoint and MoveFromPointToImage commands to teach these. If you want to be exact you should also do the full procedure of making contact with the chip, then moving 10mm up in Z to define the point each time to account for any small differences across the plane of the two chip trays.
+
+## Socket points
+Once all the chip trays have been taught, we can move on to the sockets. Again, we need to use Right Handed points for the Left DAT board and Left Handed points for the Right DAT board.
+Create a site specific copy of SocketAlign (LARASIC and COLDATA) or SocketAlignLarge (COLDATA)
+Manually load a chip into one of the sockets.
+Use the copy of socket align to roughly line up with the sockets.
+Here the camera should be oriented such that the rest of the EOAT cannot cause any collisions, if you have multiple socket types on the same board nearby you may also want to orient the tool so that the camera will not collide with the other sockets when moving up and down.
+
+Collision of the rest of the EOAT with the sink is mainly a concern for the first and last LArASIC and ColdADC chip sockets on each board, and collision of the camera with the sockets is mainly a concern for the LArASIC and ColdADC sockets which are closer together.
+
+In most cases, 
+- LARASIC, orient the camera so that it is toward the center of the RTS and toward the robot.
+- COLDADC, orient the camera so that it is toward the side of the RTS and away from the robot.
+- COLDATA, orient the camera so that it is toward the side of the RTS and away from the robot.
+Double check this has no cases which may introduce a collision.
+
+Again we should be careful of the `U` and `Ag(4)` values here, keeping `Ag(4)` closest to its default value.
+
+Note, we want the point defined as 10 mm above contact, and this will put the focal plane of the image in line with the chip - not the top of the socket, or the mezzanine board, or the DAT board.
+
+Follow the same procedure as used for the tray positions, with the MoveFromImageToPoint, move down until contact is made, move up 10mm, teach the point, MoveFromPointToImage, then adjust the boxes in the sequence copy to fit your image. Use this to steer to the other sockets, align and teach the points. If you don't have chips loaded you will not be able to do the contact check but this should be okay, you may want to adjust the Z values accordingly later.
