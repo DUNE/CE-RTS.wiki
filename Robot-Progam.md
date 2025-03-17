@@ -137,6 +137,8 @@ P9 : Tray_Right_P4
 With the first point taught, you can more easily steer the robot to each corner point, and use the MoveFromImageToPoint and MoveFromPointToImage commands to teach these. If you want to be exact you should also do the full procedure of making contact with the chip, then moving 10mm up in Z to define the point each time to account for any small differences across the plane of the two chip trays.
 
 ## Socket points
+![SocketPointAlign](https://github.com/user-attachments/assets/738c844f-df7a-4735-a77a-35691bc6706b)
+
 Once all the chip trays have been taught, we can move on to the sockets. Again, we need to use Right Handed points for the Left DAT board and Left Handed points for the Right DAT board.
 Create a site specific copy of SocketAlign (LARASIC and COLDATA) or SocketAlignLarge (COLDATA)
 Manually load a chip into one of the sockets.
