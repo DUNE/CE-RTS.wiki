@@ -116,6 +116,8 @@ From the view of the robot, so the "top" points are closest to the user stood in
 For each tray we need to make sure we don't over extend the robot, so for the left tray we will always have the camera side of the EOAT towards the side of the RTS i.e. left for the left tray and right for the right tray. Be mindful of the `U` and `Ag(4)` values, i.e. the `U` coordinate of the position in terms of world coordinates, and the angle of the 4th joint (the rotation). To prevent straining the cabling for the EOAT, it is preferred that points are close to the default position of the EOAT in which the two cleats are aligned and there is a single vertical loop in the cabling. NB - If you are still using the old cabling with the spiral wrap there should be one turn of the cable around the shaft of the arm so that the cable is not over strained or too loose.
 As the camera is the opposite side of the cleat, both camera angles which position the camera to the outside of the RTS and above the chips will be around 180 degrees from the default so choose whichever is slightly closer to the preferred Ag(4) value.
 ![TrayPointAlign](https://github.com/user-attachments/assets/c84c76dc-7e78-4d41-999f-8e977cfcf05f)
+<img width="434" alt="RTS_BestOrientations" src="https://github.com/user-attachments/assets/eef7ae74-5995-47ae-8c65-99d66455c132" />
+
 
 Create a copy of `TrayPointAlign` sequence in the vision guide and call it something like `{SITE}TrayAlign`, click on the Geom01 box so that the actual square geometry appears in the window, don't worry if it doesn't align perfectly just yet, first we want to make sure that the camera is in focus above the chip.  Use the `MoveFromImageToPoint(0,0)` command to move the stinger above the chip, then use the command
 ```
