@@ -23,6 +23,8 @@ Speed 1
 
 
 # I/0 Pins
+![IOmonitor](https://github.com/user-attachments/assets/e6c8eef5-aa31-4f51-9b6a-80f1badd78b6)
+
 There are many input and output pins used for the RTS. You can view their status by clicking on the I/0 tab of the RC+ software. Below is a list of the pins and their definitions.\
 Outputs:
 ```
