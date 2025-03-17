@@ -2,6 +2,7 @@ Here is documentation for the code used to pilot the robot, this includes the ma
 
 # Robot Manager
 The robot manager is a useful tool to get started working with the robot. You can find the robot manager in the top bar of the RC+ 7.0 software. Within the robot manager, you can turn the motors on and off, make manual movements to the robots positions, and teach robot points. Points are saved in the robot, such that it can return to the exact position from anywhere else. To use the RTS robot program, you will need to teach the robot a number of points. First, make a new points file in RC+ for your site called `points_{SITENAME}.pts`.
+![RobotManager](https://github.com/user-attachments/assets/bde26530-5c4b-4f4b-bdfd-c89db68b9ea6)
 
 You can start by making a 'Park' or `P_Home` position to test the robots movement. You can open the robot manager by clicking the first small robot arm icon in the tool bar at the top of the screen, it should be next to the grayed out stop button. In the first tab for `Control Panel`, turn the motors on and make sure the robot is in low power mode. Then, go to the second tab named `Jog & Teach`. In the Jog & Teach panel there are buttons to drive the robot around either through world coordinates (X, Y, Z, U) or joint coordinates (J1, J2, J3, J4), or other user defined coordinates. The current position is also indicated in the top right in world, local or pulse coordinates, where the pulses are the pulses sent to the motors to move the different joints. Also note the arm handedness is displayed. The `Jog Distance` gives you control over whether the robot will move continuously or in small increments which is useful for precisely steering the arm around.
 
@@ -76,6 +77,8 @@ If this is successful, you will be able to run vision sequences and receive resu
 
 # Getting started teaching points - Work in Progress!
 # RTS points
+<img width="451" alt="RTS_PointLayout" src="https://github.com/user-attachments/assets/481bb4f2-54eb-49d8-9bcb-d6c2ce1325ed" />
+
 Points are defined as 10mm above the point of contact with a chip in the tray or socket. This section will go through several helper functions which will let you calculate, set and save relevant camera-point offsets in a csv file. There are several points for us to define aside from the P_Home point we taught earlier.
 * Chip trays: The RC+ 7.0 software has a useful tool called Palette, that allows you to define a chip tray such that the robot knows each position on a chip. You will need to teach each corner of the chip tray, these are named in ??? as ???. 
 * Sockets: Define the socket positions. (what is the z offset supposed to be??)
@@ -92,6 +95,7 @@ There are several helpful functions and vision sequences to use which can use to
 There are two points we can use to determine the offsets between the defined points when the vacuum straw or `stinger` is in position at the point, and the position of the robot where the defined point is centered in the focal plane of the down facing camera. Note, we actually will define the points as 10 mm above the chip or features we are trying to find as to avoid collisions.
 To do this, we can define two points in which the camera is focused on some static feature of the RTS in two orientations. A useful point for this is the screw in the center of the tray shelf, as this is also roughly the same diameter as the stinger which will become useful.
 We can define points P10 and P11 as these are otherwise unused as `PScrewDFLeft` and `PScrewDFRight` in which the screw is in the centre of the image for the orientation of the EOAT where the camera is toward the left or right tray.
+![TrayScrew](https://github.com/user-attachments/assets/6b01c764-cfc8-49dc-81f4-1f77005be16f)
 
 Once these two points are taught, the `SetSiteValues` function will use the midpoint of these points to find the position when the stinger is aligned above the screw, before moving the tool down in the Z direction until the contact sensor is engaged. This will then be used to find the difference in the EOAT height in Z between the point of focus and the point of contact. These values will automatically be stored in the `site.csv` file defined in `SiteSelection.inc`
 
@@ -109,6 +113,7 @@ The four corners are defined like so:
 From the view of the robot, so the "top" points are closest to the user stood in front of the RTS. For each tray we will use different handedness for the arm, using Right handedness to reach the left trays and left handedness to reach the right tray.
 For each tray we need to make sure we don't over extend the robot, so for the left tray we will always have the camera side of the EOAT towards the side of the RTS i.e. left for the left tray and right for the right tray. Be mindful of the `U` and `Ag(4)` values, i.e. the `U` coordinate of the position in terms of world coordinates, and the angle of the 4th joint (the rotation). To prevent straining the cabling for the EOAT, it is preferred that points are close to the default position of the EOAT in which the two cleats are aligned and there is a single vertical loop in the cabling. NB - If you are still using the old cabling with the spiral wrap there should be one turn of the cable around the shaft of the arm so that the cable is not over strained or too loose.
 As the camera is the opposite side of the cleat, both camera angles which position the camera to the outside of the RTS and above the chips will be around 180 degrees from the default so choose whichever is slightly closer to the preferred Ag(4) value.
+![TrayPointAlign](https://github.com/user-attachments/assets/c84c76dc-7e78-4d41-999f-8e977cfcf05f)
 
 Create a copy of `TrayPointAlign` sequence in the vision guide and call it something like `{SITE}TrayAlign`, click on the Geom01 box so that the actual square geometry appears in the window, don't worry if it doesn't align perfectly just yet, first we want to make sure that the camera is in focus above the chip.  Use the `MoveFromImageToPoint(0,0)` command to move the stinger above the chip, then use the command
 ```
