@@ -142,7 +142,8 @@ With the first point taught, you can more easily steer the robot to each corner 
 ![SocketPointAlign](https://github.com/user-attachments/assets/738c844f-df7a-4735-a77a-35691bc6706b)
 
 Once all the chip trays have been taught, we can move on to the sockets. Again, we need to use Right Handed points for the Left DAT board and Left Handed points for the Right DAT board.
-Create a site specific copy of SocketAlign (LARASIC and COLDATA) or SocketAlignLarge (COLDATA)
+Create a site specific copy of SocketAlign (LARASIC and COLDATA) or SocketAlignLarge (COLDATA).
+Socket points are labeled as `Socket_L_NN` or `Socket_R_NN` where `L` and `R` indicate the DAT board. The digits NN, are the DAT-specific socket numbers, which are 01-08 for LArASIC positions, 11-18 for ColdADC, and 21 & 22 for COLDATA. Numbering on the left DAT board increases from back to front, and on the right DAT board from front to back. The point numbers must be set to 101-121 on the left board, and 201-221 on the right board for the robot code to work, i.e. `P(216)` is Socket_R_16, or the 6th ColdADC chip socket on the right DAT board (See diagram)
 Manually load a chip into one of the sockets.
 Use the copy of socket align to roughly line up with the sockets.
 Here the camera should be oriented such that the rest of the EOAT cannot cause any collisions, if you have multiple socket types on the same board nearby you may also want to orient the tool so that the camera will not collide with the other sockets when moving up and down.
