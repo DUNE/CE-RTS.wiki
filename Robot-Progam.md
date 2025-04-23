@@ -94,7 +94,7 @@ In the `site.csv` file put change the paths listed is REPO_DIR, PROJ_DIR and RTS
 Once this is done, you will need to run the SelectSite function in the RC+ command window, you will get a warning about the offsets not being correctly set as they are all 0. - we will do that now.
 
 There are several helpful functions and vision sequences to use which can use to teach the points needed for the different functions. You will first need a points file in the project called `points_{SITE}.pts` (replacing `{SITE}` with your institution like MSU or BNL). In the robot manager you can use the jog and teach tab to steer the arm around and define known points.
-There are two points we can use to determine the offsets between the defined points when the vacuum straw or `stinger` is in position at the point, and the position of the robot where the defined point is centered in the focal plane of the down facing camera. Note, we actually will define the points as 10 mm above the chip or features we are trying to find as to avoid collisions.
+There are two points we can use to determine the offsets between the defined points when the vacuum straw or `stinger` is in position at the point, and the position of the robot where the defined point is centered in the focal plane of the down facing camera. Note, we actually will define the points as 20 mm above the chip or features we are trying to find as to avoid collisions.
 To do this, we can define two points in which the camera is focused on some static feature of the RTS in two orientations. A useful point for this is the screw in the center of the tray shelf, as this is also roughly the same diameter as the stinger which will become useful.
 We can define points P10 and P11 as these are otherwise unused as `PScrewDFLeft` and `PScrewDFRight` in which the screw is in the centre of the image for the orientation of the EOAT where the camera is toward the left or right tray.
 ![TrayScrew](https://github.com/user-attachments/assets/6b01c764-cfc8-49dc-81f4-1f77005be16f)
@@ -158,6 +158,6 @@ Double check this has no cases which may introduce a collision.
 
 Again we should be careful of the `U` and `Ag(4)` values here, keeping `Ag(4)` closest to its default value.
 
-Note, we want the point defined as 10 mm above contact, and this will put the focal plane of the image in line with the chip - not the top of the socket, or the mezzanine board, or the DAT board.
+Note, we want the point defined as 20 mm above contact, and this will put the focal plane of the image in line with the chip - not the top of the socket, or the mezzanine board, or the DAT board.
 
 Follow the same procedure as used for the tray positions, with the MoveFromImageToPoint, move down until contact is made, move up 10mm, teach the point, MoveFromPointToImage, then adjust the boxes in the sequence copy to fit your image. Use this to steer to the other sockets, align and teach the points. If you don't have chips loaded you will not be able to do the contact check but this should be okay, you may want to adjust the Z values accordingly later.
